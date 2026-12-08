@@ -1,555 +1,208 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Currículum Vitae — Hernando Josué Moya Becerra | HerJos</title>
-  
-  <!-- Tipografías de Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="../logoherjos.png">
-  
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Currículum Vitae — Hernando Josué Moya Becerra | HerJos</title>
+<meta name="description" content="Currículum de Hernando Josué Moya Becerra, Especialista en Datos, SQL y Business Intelligence con más de 15 años de experiencia.">
+<style>
+  :root{
+    --bg:#f5f7fb; --surface:#ffffff; --text:#1f2937; --muted:#64748b;
+    --primary:#1d4ed8; --primary-soft:#e0e9ff; --border:#e2e8f0; --shadow:0 4px 18px rgba(15,23,42,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f172a; --surface:#1e293b; --text:#e2e8f0; --muted:#94a3b8;
+      --primary:#60a5fa; --primary-soft:#1e3a8a55; --border:#334155; --shadow:none;
     }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
 
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background-color: #F8F9FA;
-      color: #0A1A3F;
-      line-height: 1.6;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
+  .topbar{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+  .topbar-inner{max-width:960px;margin:auto;padding:.7rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;color:var(--text)}
+  .brand img{height:34px;width:auto}
+  .back{font-size:.9rem;font-weight:600}
 
-    /* Encabezado */
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background-color: #FFFFFF;
-      padding: 15px 40px;
-      border-bottom: 2px solid #C9A646;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    }
+  main{max-width:960px;margin:0 auto;padding:2rem 1.25rem 3rem}
 
-    .header-logo {
-      width: 110px;
-      height: auto;
-      transition: transform 0.3s ease;
-    }
+  .hero{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem;box-shadow:var(--shadow);border-top:5px solid var(--primary)}
+  .hero h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2}
+  .hero h2{font-size:1.1rem;font-weight:500;color:var(--primary);margin:.4rem 0 1.2rem}
+  .contact{display:flex;flex-wrap:wrap;gap:.6rem}
+  .contact span,.contact a{background:var(--primary-soft);color:var(--text);padding:.4rem .8rem;border-radius:999px;font-size:.88rem}
+  .contact a:hover{text-decoration:none;filter:brightness(.96)}
+  .btn{display:inline-block;margin-top:1.4rem;background:var(--primary);color:#fff;padding:.65rem 1.4rem;border-radius:10px;font-weight:600}
+  .btn:hover{text-decoration:none;opacity:.92}
 
-    .header-logo:hover {
-      transform: scale(1.05);
-    }
+  section{margin-top:2.2rem}
+  section>h3{font-size:1.25rem;margin-bottom:1rem;padding-bottom:.4rem;border-bottom:2px solid var(--primary);display:inline-block}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.4rem 1.5rem;box-shadow:var(--shadow)}
+  .card+.card{margin-top:1rem}
 
-    header .brand-name {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+  .job h4{font-size:1.05rem}
+  .job .org{color:var(--primary);font-weight:600}
+  .job .date{color:var(--muted);font-size:.88rem;margin-bottom:.7rem}
+  .job ul{padding-left:1.2rem;margin-top:.5rem}
+  .job li{margin:.3rem 0}
+  .job p{margin-top:.4rem}
 
-    header .brand-name svg {
-      height: 75px;
-      width: auto;
-      max-width: 100%;
-    }
+  .tags{display:flex;flex-wrap:wrap;gap:.5rem}
+  .tags span{background:var(--primary-soft);padding:.35rem .8rem;border-radius:8px;font-size:.88rem;font-weight:500}
 
-    .gold-text {
-      font-family: 'Alex Brush', cursive;
-      font-size: 110px;
-      fill: url(#gold-gradient);
-      filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.4));
-    }
+  .edu h4{font-size:1.02rem}
+  .edu .school{color:var(--primary);font-weight:600}
+  .edu .meta{color:var(--muted);font-size:.88rem}
 
-    /* Menú de Navegación */
-    nav a {
-      color: #0A1A3F;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-      transition: color 0.3s ease;
-    }
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+  .grid .card+.card{margin-top:0}
+  .grid h4{margin-bottom:.3rem}
+  .grid p{color:var(--muted);font-size:.93rem}
 
-    nav a:hover {
-      color: #C9A646;
-    }
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem 2rem}
 
-    /* Contenedor Principal del CV */
-    .cv-container {
-      flex: 1;
-      max-width: 1100px;
-      margin: 40px auto;
-      padding: 0 20px;
-      width: 100%;
-    }
-
-    /* Hero / Encabezado del Perfil */
-    .profile-card {
-      background: #FFFFFF;
-      padding: 40px;
-      border-radius: 12px;
-      border: 1px solid #E0E0E0;
-      border-top: 5px solid #C9A646;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-      margin-bottom: 30px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .profile-info h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 32px;
-      color: #0A1A3F;
-      margin-bottom: 5px;
-    }
-
-    .profile-info h2 {
-      font-size: 18px;
-      color: #C9A646;
-      font-weight: 600;
-      margin-bottom: 15px;
-    }
-
-    .contact-details {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      font-size: 14px;
-      color: #555;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .contact-item a {
-      color: #0A1A3F;
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.3s;
-    }
-
-    .contact-item a:hover {
-      color: #C9A646;
-    }
-
-    /* Layout Principal (2 Columnas) */
-    .cv-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 30px;
-    }
-
-    .cv-section {
-      background: #FFFFFF;
-      padding: 30px;
-      border-radius: 12px;
-      border: 1px solid #E0E0E0;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-      margin-bottom: 30px;
-    }
-
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 22px;
-      color: #0A1A3F;
-      border-bottom: 2px solid #C9A646;
-      padding-bottom: 8px;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .profile-summary {
-      font-size: 15px;
-      color: #444;
-      line-height: 1.8;
-    }
-
-    /* Experiencia Laboral */
-    .timeline-item {
-      position: relative;
-      padding-left: 20px;
-      border-left: 2px solid #E0E0E0;
-      margin-bottom: 25px;
-    }
-
-    .timeline-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: -6px;
-      top: 5px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background-color: #C9A646;
-    }
-
-    .job-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: #0A1A3F;
-    }
-
-    .job-company {
-      font-size: 14px;
-      font-weight: 600;
-      color: #C9A646;
-      margin-bottom: 4px;
-    }
-
-    .job-period {
-      font-size: 12px;
-      color: #777;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .job-details {
-      list-style-type: square;
-      padding-left: 18px;
-      font-size: 14px;
-      color: #444;
-    }
-
-    .job-details li {
-      margin-bottom: 6px;
-    }
-
-    /* Listas y Badges de Aptitudes */
-    .skills-list {
-      list-style: none;
-    }
-
-    .skills-list li {
-      margin-bottom: 12px;
-      font-size: 14px;
-    }
-
-    .skills-list strong {
-      color: #0A1A3F;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .skills-list p {
-      color: #666;
-      font-size: 13px;
-    }
-
-    .badge-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .badge {
-      background-color: rgba(201, 166, 70, 0.12);
-      color: #0A1A3F;
-      border: 1px solid rgba(201, 166, 70, 0.4);
-      padding: 4px 10px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    /* Educación y Cursos */
-    .edu-item {
-      margin-bottom: 18px;
-    }
-
-    .edu-degree {
-      font-weight: 700;
-      font-size: 15px;
-      color: #0A1A3F;
-    }
-
-    .edu-school {
-      font-size: 13px;
-      color: #C9A646;
-      font-weight: 600;
-    }
-
-    .edu-meta {
-      font-size: 12px;
-      color: #666;
-    }
-
-    /* Botón Acción (Descargar/Contactar) */
-    .btn-group-cv {
-      display: flex;
-      gap: 15px;
-      margin-top: 10px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 10px 22px;
-      background-color: #C9A646;
-      color: #0A1A3F;
-      text-decoration: none;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 14px;
-      border: 2px solid #C9A646;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-    }
-
-    .btn:hover {
-      background-color: #0A1A3F;
-      color: #FFFFFF;
-      border-color: #C9A646;
-      transform: translateY(-2px);
-    }
-
-    /* Footer */
-    footer {
-      background-color: #0A1A3F;
-      color: #FFFFFF;
-      text-align: center;
-      padding: 25px 20px;
-      font-size: 14px;
-      border-top: 2px solid #C9A646;
-    }
-
-    @media (max-width: 900px) {
-      .cv-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 768px) {
-      header {
-        flex-direction: column;
-        gap: 15px;
-        padding: 20px;
-      }
-      header .brand-name svg {
-        height: 60px;
-      }
-      .profile-card {
-        padding: 25px;
-        text-align: center;
-        justify-content: center;
-      }
-      .contact-details {
-        justify-content: center;
-      }
-    }
-  </style>
+  @media print{
+    .topbar,.btn{display:none}
+    body{background:#fff;color:#000}
+    .card,.hero{box-shadow:none;break-inside:avoid}
+  }
+</style>
 </head>
 <body>
 
-  <!-- Encabezado corporativo -->
-  <header>
-    <a href="../index.html">
-      <img src="../logoherjos.png" alt="Logo HerJos" class="header-logo">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://herjos.com/index.html">
+      <img src="https://herjos.com/logoherjos.png" alt="Logo HerJos">
+      <span>HerJos</span>
     </a>
-    
-    <div class="brand-name">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 160">
-        <defs>
-          <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#FCE074" />
-            <stop offset="35%" stop-color="#EAA123" />
-            <stop offset="70%" stop-color="#B26B09" />
-            <stop offset="100%" stop-color="#FCDA68" />
-          </linearGradient>
-        </defs>
-        <text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle" class="gold-text">HerJos</text>
-      </svg>
+    <a class="back" href="https://herjos.com/index.html">← Volver al Inicio</a>
+  </div>
+</header>
+
+<main>
+
+  <div class="hero">
+    <h1>Hernando Josué Moya Becerra</h1>
+    <h2>Especialista en Datos, SQL y Business Intelligence</h2>
+    <div class="contact">
+      <span>📍 Tultitlán, Estado de México</span>
+      <a href="tel:5518805852">📞 55 1880 5852</a>
+      <a href="mailto:jos.moy@gmail.com">✉️ jos.moy@gmail.com</a>
+      <a href="https://www.linkedin.com/in/josuemoya" target="_blank" rel="noopener">🔗 linkedin.com/in/josuemoya</a>
+    </div>
+    <a class="btn" href="mailto:jos.moy@gmail.com">Contactar</a>
+  </div>
+
+  <section>
+    <h3>Perfil Profesional</h3>
+    <div class="card">
+      <p>Especialista en Datos, SQL y Business Intelligence con <strong>más de 15 años de experiencia</strong> transformando requerimientos de negocio en soluciones de información para apoyar la toma de decisiones. Experiencia en SQL Server, ETL, integración de datos, construcción de Data Warehouses, automatización de reportes y desarrollo de dashboards mediante Tableau y Pentaho. Capacidad para convertir grandes volúmenes de información en indicadores y reportes útiles para usuarios operativos, mandos medios y niveles directivos.</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>Competencias</h3>
+    <div class="card">
+      <div class="tags">
+        <span>SQL Server 2005-2016</span>
+        <span>Stored Procedures</span>
+        <span>Views</span>
+        <span>SQL Agent Jobs</span>
+        <span>SSIS</span>
+        <span>Pentaho Spoon</span>
+        <span>Pentaho BI</span>
+        <span>Tableau</span>
+        <span>ETL</span>
+        <span>Data Warehouse</span>
+        <span>Integración de Datos</span>
+        <span>Dashboards</span>
+        <span>KPI</span>
+        <span>Automatización de Procesos</span>
+        <span>Levantamiento de Requerimientos</span>
+        <span>Análisis de Información</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>Experiencia Profesional</h3>
+
+    <div class="card job">
+      <h4>Especialista en Datos, SQL y Business Intelligence</h4>
+      <div class="org">Secretaría de Seguridad y Protección Ciudadana</div>
+      <div class="date">2011 — 2025</div>
+      <ul>
+        <li><strong>Gestión de requerimientos:</strong> Atención y gestión de 30 a 40 requerimientos mensuales de información para múltiples áreas institucionales.</li>
+        <li><strong>SQL avanzado:</strong> Desarrollo de consultas SQL avanzadas, procedimientos almacenados, vistas y procesos automatizados.</li>
+        <li><strong>ETL:</strong> Diseño, construcción y mantenimiento de procesos ETL utilizando SSIS y Pentaho Data Integration (Spoon).</li>
+        <li><strong>Data Warehouse:</strong> Construcción de Data Warehouses para explotación analítica y reducción del impacto sobre sistemas operativos.</li>
+        <li><strong>Automatización:</strong> Automatización de procesos de extracción y entrega de información, reduciendo tiempos de generación desde aproximadamente un día hasta procesos automáticos ejecutados en minutos u horas.</li>
+        <li><strong>Dashboards e indicadores:</strong> Desarrollo de dashboards e indicadores mediante Tableau y Pentaho BI.</li>
+        <li><strong>Información estratégica:</strong> Generación de información estratégica para usuarios operativos, mandos medios y niveles directivos.</li>
+        <li><strong>Grandes volúmenes:</strong> Participación en explotación de bases de datos con millones de registros para generación de estadísticas e indicadores.</li>
+      </ul>
     </div>
 
-    <nav>
-      <a href="../index.html">Volver al Inicio</a>
-    </nav>
-  </header>
-
-  <!-- Contenido Principal CV -->
-  <main class="cv-container">
-    
-    <!-- Perfil del Candidato -->
-    <section class="profile-card">
-      <div class="profile-info">
-        <h1>Hernando Josué Moya Becerra</h1>
-        <h2>Líder en Inteligencia de Negocios, Bases de Datos & Sistemas</h2>
-        <div class="contact-details">
-          <span class="contact-item">📍 Tultitlán, Estado de México</span>
-          <span class="contact-item">📞 <a href="tel:5518805852">55 1880 5852</a></span>
-          <span class="contact-item">✉️ <a href="mailto:jos.moy@gmail.com">jos.moy@gmail.com</a></span>
-          <span class="contact-item">🔗 <a href="https://www.linkedin.com/in/josuemoya" target="_blank">linkedin.com/in/josuemoya</a></span>
-        </div>
-      </div>
-      <div class="btn-group-cv">
-        <a href="mailto:jos.moy@gmail.com" class="btn">Contactar</a>
-      </div>
-    </section>
-
-    <div class="cv-grid">
-      
-      <!-- Columna Izquierda: Experiencia e Historia -->
-      <div class="main-column">
-        
-        <!-- Resumen Profesional -->
-        <section class="cv-section">
-          <h3 class="section-title">Perfil Profesional</h3>
-          <p class="profile-summary">
-            Profesional en Sistemas Computacionales con <strong>más de 16 años de experiencia</strong> especializándose en inteligencia de negocios (BI), administración de bases de datos masivas y liderazgo de equipos técnicos. Experto en la optimización de procesos analíticos, desarrollo de dashboards estratégicos y dirección de proyectos tecnológicos complejos en sectores público, corporativo y académico.
-          </p>
-        </section>
-
-        <!-- Experiencia Laboral -->
-        <section class="cv-section">
-          <h3 class="section-title">Experiencia Profesional</h3>
-
-          <div class="timeline-item">
-            <div class="job-title">Jefe de Departamento de Inteligencia de Negocios y Bases de Datos</div>
-            <div class="job-company">Secretaría de Seguridad y Protección Ciudadana</div>
-            <div class="job-period">16 Enero 2011 — 15 Julio 2025</div>
-            <ul class="job-details">
-              <li><strong>Optimización de Rendimiento:</strong> Reduje en un 40% los tiempos de respuesta en consultas de bases de datos estratégicas mediante afinamiento de SQL Server y Oracle.</li>
-              <li><strong>Desarrollo de BI & Visualización:</strong> Diseñé e implementé dashboards interactivos y reportes ejecutivos en Tableau y Pentaho para la toma de decisiones críticas corporativas e institucionales.</li>
-              <li><strong>Migración & Calidad de Datos:</strong> Lideré procesos de migración masiva de bases de datos institucionales disminuyendo incidencias operativas en un 30% e incrementando la integridad mediante rigurosos controles de QA.</li>
-              <li><strong>Automatización T-SQL:</strong> Desarrollé procedimientos almacenados, scripts y pipelines ETL automatizados para agilizar el procesamiento interno y exportación masiva de datos (Excel, CSV, TXT).</li>
-              <li><strong>Administración Crítica:</strong> Garanticé la alta disponibilidad, seguridad y planes de respaldo de la infraestructura de bases de datos operativa de alta demanda.</li>
-            </ul>
-          </div>
-
-          <div class="timeline-item">
-            <div class="job-title">Gerente de Sucursal y Supervisor de Ventas</div>
-            <div class="job-company">Grupo Montparnasse Américas S.A. de C.V.</div>
-            <div class="job-period">2009 — 2010</div>
-            <ul class="job-details">
-              <li><strong>Gestión Operativa:</strong> Coordiné la operación de 11 sucursales, logrando un incremento superior al 20% en ventas mediante alineación estratégica de procesos.</li>
-              <li><strong>Desarrollo de Equipos:</strong> Diseñé programas de capacitación y retención de personal, mejorando notablemente la productividad individual y disminuyendo la rotación.</li>
-              <li><strong>Estandarización:</strong> Elaboré e implementé manuales operativos y guías de proceso estandarizados para toda la red de tiendas.</li>
-            </ul>
-          </div>
-
-          <div class="timeline-item">
-            <div class="job-title">Consultor - Programador</div>
-            <div class="job-company">HTM Soluciones S.A. de C.V.</div>
-            <div class="job-period">2008 — 2009</div>
-            <ul class="job-details">
-              <li><strong>Desarrollo de Software:</strong> Creé e integré soluciones de escritorio en Visual Basic 6.0 conectadas a SQL Server para automatizar líneas de producción.</li>
-              <li><strong>Puntos de Venta (POS):</strong> Diseñé y administré arquitecturas de datos optimizadas para el control e inventario en tiempo real.</li>
-              <li><strong>Web Corporativa:</strong> Desarrollé y gestioné sitios web institucionales facilitando el acceso a información clave.</li>
-            </ul>
-          </div>
-
-        </section>
-
-      </div>
-
-      <!-- Columna Derecha: Educación, Certificaciones y Competencias -->
-      <div class="side-column">
-        
-        <!-- Formación Académica -->
-        <section class="cv-section">
-          <h3 class="section-title">Educación</h3>
-          
-          <div class="edu-item">
-            <div class="edu-degree">Maestría en Sistemas Computacionales</div>
-            <div class="edu-school">Universidad San Carlos</div>
-            <div class="edu-meta">Año 2022 | Cédula Prof: 13059746</div>
-          </div>
-
-          <div class="edu-item">
-            <div class="edu-degree">Ingeniería en Sistemas Computacionales</div>
-            <div class="edu-school">Tecnológico de Estudios Superiores de Coacalco</div>
-            <div class="edu-meta">Año 2015 | Cédula Prof: 09625180</div>
-          </div>
-        </section>
-
-        <!-- Certificaciones y Especializaciones -->
-        <section class="cv-section">
-          <h3 class="section-title">Cursos y Certificaciones</h3>
-          <ul class="skills-list">
-            <li>
-              <strong>Oracle University</strong>
-              <p>SQL Fundamentals & Introduction to SQL Ed (2012)</p>
-              <p>Oracle SQL Tuning for Developers Workshop Ed (2012)</p>
-            </li>
-            <li>
-              <strong>Microsoft SQL Server Spec.</strong>
-              <p>SQL Server Reporting Services (SSRS)</p>
-              <p>SQL Server Analysis Services (SSAS)</p>
-              <p>SQL Server Integration Services (SSIS)</p>
-              <p>Administración de SQL Server 2008 R2</p>
-            </li>
-          </ul>
-        </section>
-
-        <!-- Competencias Técnicas -->
-        <section class="cv-section">
-          <h3 class="section-title">Habilidades Técnicas</h3>
-          <div class="badge-container">
-            <span class="badge">SQL Server (2000-2019)</span>
-            <span class="badge">Oracle 10g / 11g</span>
-            <span class="badge">T-SQL & PL/SQL</span>
-            <span class="badge">Tableau</span>
-            <span class="badge">Pentaho BI</span>
-            <span class="badge">Optimización de Queries</span>
-            <span class="badge">Stored Procedures</span>
-            <span class="badge">ETL & Integración</span>
-            <span class="badge">Respaldo y Recuperación</span>
-            <span class="badge">Modelado de Datos</span>
-          </div>
-        </section>
-
-        <!-- Aptitudes / Soft Skills -->
-        <section class="cv-section">
-          <h3 class="section-title">Aptitudes Clave</h3>
-          <ul class="skills-list">
-            <li>
-              <strong>Liderazgo Estratégico</strong>
-              <p>Dirección y mentoría de equipos multidisciplinarios de alto impacto.</p>
-            </li>
-            <li>
-              <strong>Análisis y Toma de Decisiones</strong>
-              <p>Transformación de datos complejos en indicadores accionables.</p>
-            </li>
-            <li>
-              <strong>Optimización de Procesos</strong>
-              <p>Mejora continua en tiempos de respuesta y calidad de la información.</p>
-            </li>
-          </ul>
-        </section>
-
-      </div>
-
+    <div class="card job">
+      <h4>Consultor de Bases de Datos</h4>
+      <div class="org">Universidad de Quintana Roo</div>
+      <div class="date">2010</div>
+      <p>Consultoría para análisis y optimización de bases de datos institucionales.</p>
     </div>
 
-  </main>
+    <div class="card job">
+      <h4>Gerente de Ventas y Supervisor de Sucursales</h4>
+      <div class="org">Pastelerías Montparnasse</div>
+      <div class="date">2008 — 2010</div>
+      <p>Supervisión operativa de 11 sucursales e incremento de ventas de la red comercial.</p>
+    </div>
 
-  <!-- Pie de Página -->
-  <footer>
-    © 2026 HerJos — Creación de sitios web profesionales y presencia digital.
-  </footer>
+    <div class="card job">
+      <h4>Desarrollador de Sistemas y Soporte Tecnológico</h4>
+      <div class="org">HTM Soluciones S.A. de C.V.</div>
+      <div class="date">2007 — 2008</div>
+      <p>Participación en desarrollo e implementación de sistemas de punto de venta e inventarios.</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>Formación Académica</h3>
+
+    <div class="card edu">
+      <h4>Maestría en Sistemas Computacionales</h4>
+      <div class="school">Universidad San Carlos</div>
+      <div class="meta">Titulado | Cédula Prof: 13059746</div>
+    </div>
+
+    <div class="card edu">
+      <h4>Ingeniería en Sistemas Computacionales</h4>
+      <div class="school">Tecnológico de Estudios Superiores de Coacalco</div>
+      <div class="meta">Titulado | Cédula Prof: 9625180</div>
+    </div>
+  </section>
+
+  <section>
+    <h3>Capacitación Profesional</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>Capacitación formal</h4>
+        <p>Tableau, SQL Server y herramientas de Business Intelligence.</p>
+      </div>
+      <div class="card">
+        <h4>Formación autodidacta</h4>
+        <p>ETL, Integración de Datos y Data Warehousing.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 HerJos — Creación de sitios web profesionales y presencia digital.</footer>
 
 </body>
 </html>
